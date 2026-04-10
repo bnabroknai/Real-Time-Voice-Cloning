@@ -24,11 +24,11 @@ class SpeakerVerificationDataset(Dataset):
         return next(self.speaker_cycler)
     
     def get_logs(self):
-        log_string = ""
-        for log_fpath in self.root.glob("*.txt"):
-            with log_fpath.open("r") as log_file:
-                log_string += "".join(log_file.readlines())
-        return log_string
+        def gen_logs():
+            for log_fpath in self.root.glob("*.txt"):
+                with log_fpath.open("r") as log_file:
+                    yield log_file.read()
+        return "".join(gen_logs())
     
     
 class SpeakerVerificationDataLoader(DataLoader):
