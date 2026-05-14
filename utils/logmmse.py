@@ -138,16 +138,15 @@ def denoise(wav, noise_profile: NoiseProfile, eta=0.15):
 ## webrctvad
 # def vad(wav, sampling_rate, eta=0.15, window_size=0):
 #     """
-#     TODO: fix doc
-#     Creates a profile of the noise in a given waveform.
+#     Voice activity detection on a speech waveform.
 # 
-#     :param wav: a waveform containing noise ONLY, as a numpy array of floats or ints. 
-#     :param sampling_rate: the sampling rate of the audio
-#     :param window_size: the size of the window the logmmse algorithm operates on. A default value 
+#     :param wav: a speech waveform as a numpy array of floats or ints.
+#     :param sampling_rate: the sampling rate of the audio.
+#     :param eta: voice threshold for VAD. While the voice activation detection value is above
+#     this threshold, the segment is considered to be voice.
+#     :param window_size: the size of the window the algorithm operates on. A default value
 #     will be picked if left as 0.
-#     :param eta: voice threshold for noise update. While the voice activation detection value is 
-#     below this threshold, the noise profile will be continuously updated throughout the audio. 
-#     Set to 0 to disable updating the noise profile.
+#     :return: a boolean numpy array indicating voice activity for each sample.
 #     """
 #     wav, dtype = to_float(wav)
 #     wav += np.finfo(np.float64).eps
