@@ -25,10 +25,10 @@ class VocoderDataset(Dataset):
         mel_path, wav_path = self.samples_fpaths[index]
         
         # Load the mel spectrogram and adjust its range to [-1, 1]
-        mel = np.load(mel_path).T.astype(np.float32) / hp.mel_max_abs_value
+        mel = np.load(mel_path, allow_pickle=False).T.astype(np.float32) / hp.mel_max_abs_value
         
         # Load the wav
-        wav = np.load(wav_path)
+        wav = np.load(wav_path, allow_pickle=False)
         if hp.apply_preemphasis:
             wav = audio.pre_emphasis(wav)
         wav = np.clip(wav, -1, 1)

@@ -33,7 +33,7 @@ def load_model(weights_fpath, verbose=True):
     
     if verbose:
         print("Loading model weights at %s" % weights_fpath)
-    checkpoint = torch.load(weights_fpath, _device)
+    checkpoint = torch.load(weights_fpath, _device, weights_only=True)
     _model.load_state_dict(checkpoint['model_state'])
     _model.eval()
 
