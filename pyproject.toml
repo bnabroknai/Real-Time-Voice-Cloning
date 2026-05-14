@@ -27,8 +27,8 @@ dependencies = [
 
 [project.optional-dependencies]
 # CPU-only torch (default in CI)
-cpu   = ["torch==1.10.*"]
-cuda = ["torch==1.10.*"]
+cpu   = ["torch>=1.13.0"]
+cuda = ["torch>=1.13.0"]
 
 [dependency-groups]
 # Dev/test dependencies
