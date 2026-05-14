@@ -232,7 +232,7 @@ def embed_utterance(fpaths, encoder_model_fpath):
 
     # Compute the speaker embedding of the utterance
     wav_fpath, embed_fpath = fpaths
-    wav = np.load(wav_fpath)
+    wav = np.load(wav_fpath, allow_pickle=False)
     wav = encoder.preprocess_wav(wav)
     embed = encoder.embed_utterance(wav)
     np.save(embed_fpath, embed, allow_pickle=False)

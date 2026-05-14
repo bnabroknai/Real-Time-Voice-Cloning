@@ -30,10 +30,10 @@ class SynthesizerDataset(Dataset):
             index = index[0]
 
         mel_path, embed_path = self.samples_fpaths[index]
-        mel = np.load(mel_path).T.astype(np.float32)
+        mel = np.load(mel_path, allow_pickle=False).T.astype(np.float32)
         
         # Load the embed
-        embed = np.load(embed_path)
+        embed = np.load(embed_path, allow_pickle=False)
 
         # Get the text and clean it
         text = text_to_sequence(self.samples_texts[index], self.hparams.tts_cleaner_names)

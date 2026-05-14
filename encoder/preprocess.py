@@ -106,7 +106,7 @@ def _preprocess_speaker(speaker_dir: Path, datasets_root: Path, out_dir: Path, s
                 continue
 
             out_fpath = speaker_out_dir.joinpath(out_fname)
-            np.save(out_fpath, frames)
+            np.save(out_fpath, frames, allow_pickle=False)
             sources_file.write("%s,%s\n" % (out_fname, in_fpath))
             audio_durs.append(len(wav) / sampling_rate)
 
