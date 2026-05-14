@@ -234,7 +234,7 @@ def to_float(_input):
 
 def from_float(_input, dtype):
     if dtype == np.float64:
-        return _input, np.float64
+        return _input
     elif dtype == np.float32:
         return _input.astype(np.float32)
     elif dtype == np.uint8:
@@ -242,6 +242,5 @@ def from_float(_input, dtype):
     elif dtype == np.int16:
         return (_input * 32768).astype(np.int16)
     elif dtype == np.int32:
-        print(_input)
         return (_input * 2147483648).astype(np.int32)
     raise ValueError('Unsupported wave file format')
