@@ -150,7 +150,8 @@ if __name__ == '__main__':
             # If seed is specified, reset torch seed and force synthesizer reload
             if args.seed is not None:
                 torch.manual_seed(args.seed)
-                synthesizer = Synthesizer(args.syn_model_fpath)
+                if synthesizer.is_loaded():
+                    synthesizer.load()
 
             # The synthesizer works in batch, so you need to put your data in a list or numpy array
             texts = [text]
@@ -168,7 +169,7 @@ if __name__ == '__main__':
             # If seed is specified, reset torch seed and reload vocoder
             if args.seed is not None:
                 torch.manual_seed(args.seed)
-                vocoder.load_model(args.voc_model_fpath)
+                vocoder.load_model(args.voc_model_fpath, verbose=False)
 
             # Synthesizing the waveform is fairly straightforward. Remember that the longer the
             # spectrogram, the more time-efficient the vocoder.

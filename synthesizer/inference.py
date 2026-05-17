@@ -111,8 +111,8 @@ class Synthesizer:
             speaker_embeds = np.stack(batched_embeds[i-1])
 
             # Convert to tensor
-            chars = torch.tensor(chars).long().to(self.device)
-            speaker_embeddings = torch.tensor(speaker_embeds).float().to(self.device)
+            chars = torch.from_numpy(chars).long().to(self.device)
+            speaker_embeddings = torch.from_numpy(speaker_embeds).float().to(self.device)
 
             # Inference
             _, mels, alignments = self._model.generate(chars, speaker_embeddings)

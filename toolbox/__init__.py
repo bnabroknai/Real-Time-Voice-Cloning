@@ -208,8 +208,15 @@ class Toolbox:
             torch.manual_seed(seed)
 
         # Synthesize the spectrogram
-        if self.synthesizer is None or seed is not None:
+        if self.synthesizer is None:
             self.init_synthesizer()
+        elif seed is not None:
+            # If seed is provided, we just need to ensure the model is loaded
+            # (it already is if self.synthesizer is not None and we just called init_synthesizer)
+            # but we might want to reset the model state if it was stateful.
+            # Tacotron isn't really stateful in a way that requires reloading for a new seed
+            # as long as we set the torch seed.
+            pass
 
         texts = self.ui.text_prompt.toPlainText().split("\n")
         embed = self.ui.selected_utterance.embed
@@ -237,8 +244,11 @@ class Toolbox:
             torch.manual_seed(seed)
 
         # Synthesize the waveform
-        if not vocoder.is_loaded() or seed is not None:
+        if not vocoder.is_loaded():
             self.init_vocoder()
+        elif seed is not None:
+            # Same as synthesizer, torch.manual_seed(seed) is enough
+            pass
 
         def vocoder_progress(i, seq_len, b_size, gen_rate):
             real_time_factor = (gen_rate / Synthesizer.sample_rate) * 1000
